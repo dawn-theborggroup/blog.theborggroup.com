@@ -21,6 +21,7 @@ const decode = (s) =>
     .replace(/&ldquo;/g, "“")
     .replace(/&ndash;/g, "–")
     .replace(/&mdash;/g, "—")
+    .replace(/&hellip;/g, "…")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 const text = (s) => decode(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
