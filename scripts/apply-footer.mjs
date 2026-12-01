@@ -30,6 +30,7 @@ const pages = [
   ...listHtml("posts"),
   ...listHtml("resources"),
   ...listHtml("buy-with-us"),
+  ...listHtml("sell-with-us"),
 ].filter(existsSync);
 
 // Matches the older blog footer (site-footer) or a previously applied canonical footer (tbgf).
