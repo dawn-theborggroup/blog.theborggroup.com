@@ -478,6 +478,17 @@ html, body { overflow-x: hidden; }
 
 .post-cta p { color: var(--charcoal-soft); margin: var(--space-1) 0 var(--space-3); }
 
+.post-cta .cta-alt {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--charcoal-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-cta .cta-alt:hover { color: var(--dusty-rose); }
+
 .btn {
   display: inline-block;
   background: var(--charcoal);

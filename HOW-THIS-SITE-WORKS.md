@@ -13,6 +13,33 @@ does it; the menu text is identical in all pages except the Blog link, which is 
 scripts/footer.html is the single source. scripts/apply-footer.mjs copies it into every page on each deploy.
 Change the footer once in scripts/footer.html (it contains the "Search Homes" link and the Google Preferred Sources button, which links to https://google.com/preferences/source?q=blog.theborggroup.com).
 
+## Post CTA (the button at the end of a post): SHARED RULE
+Every post ends with a `.post-cta` block whose heading and copy are written per post.
+The BUTTON destination is set by scripts/apply-post-cta.mjs on each deploy, from the post's
+category (its `p.eyebrow` text):
+- Seller Tips      -> communities.theborggroup.com/widgets/sell-with-us/   "Get My Home's Value"
+- Buyer Tips       -> blog.theborggroup.com/buy-with-us/                   "Start My Home Search"
+- Community Guides -> communities.theborggroup.com/                        "Explore the Community Guides"
+- Relocation       -> communities.theborggroup.com/southwest-florida-relocation-guide/
+- Market Updates   -> /resources/southwest-florida-housing-market/
+It also adds a secondary "Or talk to Mark & Dawn" link to /pages/contact-us.
+
+The step ONLY rewrites a CTA whose link is exactly https://www.theborggroup.com/pages/about
+(the old default, which was a dead end: 140 of 207 posts pointed there before Dec 1, 2026).
+To hand-pick a destination for one post, just set any other href in that post's .post-cta —
+the step then leaves that post alone. Running it twice changes nothing the second time.
+
+## Second-step bar: SHARED (lives in the footer)
+scripts/footer.html also carries the fixed bottom bar and the click tracking, so both are on
+every page the footer step touches. The bar slides up after 500px of scroll (or 12 seconds),
+can be dismissed for 30 days, and never shows on /buy-with-us/ or /sell-with-us/.
+It reads the post's category: Buyer Tips pages offer "Start My Home Search", everything else
+offers "Get My Home's Value".
+Tracking sends GA4 events (property G-Q8YTWVXK2J, shared with theborggroup.com and
+communities.theborggroup.com) with a `placement` of second_step_bar, post_cta or page:
+home_value_click, home_search_click, tool_click, listing_alerts_click, contact_click,
+phone_click, text_click, email_click, second_step_bar_view, second_step_bar_dismiss.
+
 ## Adding a new post (what the nightly task does)
 1. Copy the structure of posts/moving-to-fort-myers-relocation-guide.html (site-header, breadcrumb,
    post-header with p.eyebrow / h1 / div.meta date, post-hero-media, article.post-body, post-cta,

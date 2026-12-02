@@ -104,4 +104,79 @@
 
   <!-- BorgBot mounts here sitewide -->
   <div id="borgbot-slot"></div>
+
+  <!-- Second-step bar + click tracking. Shared across The Borg Group sites. -->
+  <style>
+  #tbg-sbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#242428;color:#FAF8F4;font-family:'Jost',sans-serif;border-top:2px solid #C4947A;transform:translateY(110%);transition:transform .35s ease;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  #tbg-sbar.on{transform:translateY(0)}
+  #tbg-sbar .in{max-width:1180px;margin:0 auto;padding:12px 96px 12px 24px;display:flex;align-items:center;justify-content:center;gap:18px}
+  #tbg-sbar .q{font-size:16px;font-weight:300;letter-spacing:.01em;margin:0;color:#FAF8F4}
+  #tbg-sbar .q b{font-weight:500;color:#EAD8CF}
+  #tbg-sbar a.go{background:#C4947A;color:#fff;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:11px 20px;white-space:nowrap;border-radius:0;transition:background .2s}
+  #tbg-sbar a.go:hover{background:#C8A96E;color:#fff}
+  #tbg-sbar button.x{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#B8BEC8;font-size:20px;line-height:1;cursor:pointer;padding:6px}
+  #tbg-sbar .q .sm{display:none}
+  @media (max-width:640px){#tbg-sbar .in{padding:10px 62px 10px 34px;gap:10px;justify-content:space-between}#tbg-sbar .q{font-size:14px;line-height:1.3}#tbg-sbar .q .lg{display:none}#tbg-sbar .q .sm{display:inline}#tbg-sbar a.go{font-size:11px;letter-spacing:.08em;padding:10px 12px}}
+  </style>
+  <script>
+  (function(){
+    var SELL = 'https://communities.theborggroup.com/widgets/sell-with-us/';
+    var BUY  = 'https://blog.theborggroup.com/buy-with-us/';
+    function ev(name, params){ try{ if(window.gtag) gtag('event', name, params || {}); }catch(e){} }
+
+    // Count the second step, wherever it happens on the site.
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if(!a) return;
+      var h = (a.getAttribute('href') || '').toLowerCase();
+      var t = (a.textContent || '').trim().slice(0, 60);
+      var where = a.closest('#tbg-sbar') ? 'second_step_bar' : (a.closest('.post-cta') ? 'post_cta' : 'page');
+      if(h.indexOf('tel:') === 0) ev('phone_click', {link_text: t, placement: where});
+      else if(h.indexOf('sms:') === 0) ev('text_click', {link_text: t, placement: where});
+      else if(h.indexOf('mailto:') === 0) ev('email_click', {link_text: t, placement: where});
+      else if(h.indexOf('sell-with-us') > -1) ev('home_value_click', {link_text: t, placement: where});
+      else if(h.indexOf('buy-with-us') > -1) ev('home_search_click', {link_text: t, placement: where});
+      else if(h.indexOf('/resources/') > -1) ev('tool_click', {link_text: t, placement: where});
+      else if(h.indexOf('login.php') > -1) ev('listing_alerts_click', {link_text: t, placement: where});
+      else if(h.indexOf('/pages/contact-us') > -1) ev('contact_click', {link_text: t, placement: where});
+    }, true);
+
+    // The bar itself: a buyer gets the buyer step, everyone else the seller step.
+    var path = location.pathname.toLowerCase();
+    if(path.indexOf('/buy-with-us') === 0 || path.indexOf('/sell-with-us') === 0) return;
+    try{ var hid = localStorage.getItem('tbgSbarHide'); if(hid && Date.now() - (+hid) < 30 * 864e5) return; }catch(e){}
+
+    var eyebrow = document.querySelector('.eyebrow');
+    var isBuyer = eyebrow && /buyer/i.test(eyebrow.textContent || '');
+    var copy = isBuyer
+      ? { full: 'Want new listings <b>before they hit Zillow?</b> We’ll send homes that match your search.', short: 'New listings <b>before Zillow?</b>', cta: 'Start My Home Search →', href: BUY }
+      : { full: 'What is your home worth <b>in today’s market?</b> We’ll show you what’s selling near you.', short: 'What’s your <b>home worth?</b>', cta: 'Get My Home’s Value →', href: SELL };
+
+    function build(){
+      if(!document.body || document.getElementById('tbg-sbar')) return;
+      var b = document.createElement('div');
+      b.id = 'tbg-sbar';
+      b.setAttribute('role', 'region');
+      b.setAttribute('aria-label', isBuyer ? 'Home search' : 'Home value');
+      b.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button>'
+        + '<div class="in"><p class="q"><span class="lg">' + copy.full + '</span><span class="sm">' + copy.short + '</span></p></div>';
+      var go = document.createElement('a');
+      go.className = 'go';
+      go.setAttribute('href', copy.href);
+      go.textContent = copy.cta;
+      b.querySelector('.in').appendChild(go);
+      document.body.appendChild(b);
+      b.querySelector('.x').addEventListener('click', function(){
+        b.classList.remove('on');
+        try{ localStorage.setItem('tbgSbarHide', Date.now()); }catch(e){}
+        ev('second_step_bar_dismiss');
+      });
+      var shown = false;
+      function show(){ if(shown) return; shown = true; b.classList.add('on'); ev('second_step_bar_view', {variant: isBuyer ? 'buyer' : 'seller'}); }
+      window.addEventListener('scroll', function(){ if(window.scrollY > 500) show(); }, {passive: true});
+      setTimeout(show, 12000);
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  })();
+  </script>
 </footer>
