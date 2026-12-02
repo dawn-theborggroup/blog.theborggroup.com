@@ -1,0 +1,2 @@
+Temporary file used once to confirm that merges on this repo still trigger a
+Netlify build. Safe to delete. Created 2026-12-02T16:52Z.
