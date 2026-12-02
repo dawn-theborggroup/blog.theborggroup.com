@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T06:27-05:00",
- "updatedLabel": "December 1, 2026",
+ "updated": "2026-12-02T06:28-05:00",
+ "updatedLabel": "December 2, 2026",
  "source": "Southwest Florida MLS via OneHome saved searches",
  "areas": [
   {
@@ -9,39 +9,39 @@
    "url": "https://communities.theborggroup.com/naples/",
    "soldDays": 45,
    "sf": {
-    "active": 2093,
-    "pending": 381,
-    "sold": 410,
-    "medianSold": 900451,
-    "medianList": 1095000,
+    "active": 2098,
+    "pending": 382,
+    "sold": 424,
+    "medianSold": 916500,
+    "medianList": 1099000,
     "saleToList": 95.9
    },
    "condo": {
-    "active": 2455,
-    "pending": 384,
-    "sold": 410,
-    "medianSold": 535000,
+    "active": 2463,
+    "pending": 379,
+    "sold": 425,
+    "medianSold": 520000,
     "medianList": 479000,
     "saleToList": 96.0
    },
    "reads": {
-    "SF pending": 379,
-    "Condo sold 45 days": 413,
-    "SF sold 45 days under $1M": 227,
-    "SF sold 45 days over $1M": 181,
-    "Condo pending": 388,
-    "SF active under $600K": 380,
-    "SF active $600-800K": 378,
-    "SF active $800K-1.1M": 330,
-    "SF active $1.1-2M": 431,
-    "SF active $2-3M": 149,
-    "SF active $3M+": 451,
-    "Condo active under $250K": 297,
-    "Condo active $250-325K": 366,
-    "Condo active $325-425K": 469,
-    "Condo active $425-550K": 352,
-    "Condo active $550-750K": 302,
-    "Condo active $750K-1.25M": 300,
+    "SF pending": 380,
+    "Condo sold 45 days": 428,
+    "SF sold 45 days under $1M": 231,
+    "SF sold 45 days over $1M": 191,
+    "Condo pending": 383,
+    "SF active under $600K": 377,
+    "SF active $600-800K": 375,
+    "SF active $800K-1.1M": 332,
+    "SF active $1.1-2M": 439,
+    "SF active $2-3M": 152,
+    "SF active $3M+": 450,
+    "Condo active under $250K": 301,
+    "Condo active $250-325K": 370,
+    "Condo active $325-425K": 465,
+    "Condo active $425-550K": 351,
+    "Condo active $550-750K": 307,
+    "Condo active $750K-1.25M": 301,
     "Condo active $1.25M+": 464
    }
   },
@@ -51,26 +51,26 @@
    "url": "https://communities.theborggroup.com/bonita-springs/",
    "soldDays": 45,
    "sf": {
-    "active": 283,
-    "pending": 80,
-    "sold": 69,
-    "medianSold": 725000,
-    "medianList": 830000,
+    "active": 284,
+    "pending": 77,
+    "sold": 74,
+    "medianSold": 727500,
+    "medianList": 832500,
     "saleToList": 97.1
    },
    "condo": {
-    "active": 381,
-    "pending": 65,
-    "sold": 66,
+    "active": 386,
+    "pending": 64,
+    "sold": 68,
     "medianSold": 422500,
-    "medianList": 453500,
-    "saleToList": 95.7
+    "medianList": 459000,
+    "saleToList": 95.8
    },
    "reads": {
-    "Condo active": 391,
-    "Condo pending": 66,
-    "SF active+pending": 358,
-    "SF + condo sold 45 days": 135
+    "Condo active": 396,
+    "Condo pending": 64,
+    "SF active+pending": 356,
+    "SF + condo sold 45 days": 142
    }
   },
   {
@@ -79,25 +79,25 @@
    "url": "https://communities.theborggroup.com/bonita-beach/",
    "soldDays": 45,
    "sf": {
-    "active": 26,
+    "active": 27,
     "pending": 2,
     "sold": 0,
     "medianSold": null,
-    "medianList": 4572500,
+    "medianList": 4995000,
     "saleToList": null
    },
    "condo": {
-    "active": 68,
+    "active": 69,
     "pending": 7,
     "sold": 4,
     "medianSold": 477000,
-    "medianList": 684500,
+    "medianList": 694000,
     "saleToList": 95.2
    },
    "reads": {
-    "Condo active+pending": 367,
-    "SF active+pending": 197,
-    "SF + condo sold 45 days": 23
+    "Condo active+pending": 366,
+    "SF active+pending": 201,
+    "SF + condo sold 45 days": 25
    }
   },
   {
@@ -106,7 +106,7 @@
    "url": "https://blog.theborggroup.com/resources/southwest-florida-housing-market/#fort-myers-beach",
    "soldDays": 45,
    "sf": {
-    "active": 162,
+    "active": 165,
     "pending": 5,
     "sold": 2,
     "medianSold": null,
@@ -114,17 +114,17 @@
     "saleToList": null
    },
    "condo": {
-    "active": 274,
-    "pending": 18,
-    "sold": 17,
-    "medianSold": 387000,
+    "active": 271,
+    "pending": 19,
+    "sold": 19,
+    "medianSold": 385000,
     "medianList": 589000,
     "saleToList": 94.7
    },
    "reads": {
-    "Condo active+pending": 367,
-    "SF active+pending": 197,
-    "SF + condo sold 45 days": 23
+    "Condo active+pending": 366,
+    "SF active+pending": 201,
+    "SF + condo sold 45 days": 25
    }
   },
   {
@@ -133,25 +133,25 @@
    "url": "https://communities.theborggroup.com/estero/",
    "soldDays": 45,
    "sf": {
-    "active": 287,
-    "pending": 88,
-    "sold": 86,
-    "medianSold": 713500,
-    "medianList": 719900,
-    "saleToList": 96.8
+    "active": 291,
+    "pending": 86,
+    "sold": 88,
+    "medianSold": 721000,
+    "medianList": 715000,
+    "saleToList": 96.9
    },
    "condo": {
-    "active": 270,
-    "pending": 52,
-    "sold": 57,
-    "medianSold": 335000,
+    "active": 274,
+    "pending": 50,
+    "sold": 60,
+    "medianSold": 327500,
     "medianList": 399250,
-    "saleToList": 96.3
+    "saleToList": 95.9
    },
    "reads": {
-    "Condo active+pending": 323,
-    "SF active+pending": 374,
-    "SF + condo sold 45 days": 143
+    "Condo active+pending": 325,
+    "SF active+pending": 376,
+    "SF + condo sold 45 days": 148
    }
   },
   {
@@ -160,32 +160,32 @@
    "url": "https://communities.theborggroup.com/fort-myers/",
    "soldDays": 45,
    "sf": {
-    "active": 1224,
-    "pending": 227,
-    "sold": 274,
-    "medianSold": 453000,
-    "medianList": 479000,
+    "active": 1232,
+    "pending": 218,
+    "sold": 285,
+    "medianSold": 462000,
+    "medianList": 477460,
     "saleToList": 96.7
    },
    "condo": {
-    "active": 1274,
-    "pending": 193,
-    "sold": 199,
+    "active": 1269,
+    "pending": 185,
+    "sold": 215,
     "medianSold": 235000,
-    "medianList": 239900,
+    "medianList": 240000,
     "saleToList": 95.2
    },
    "reads": {
-    "Condo active under $200K": 454,
-    "Condo active $200-300K": 442,
-    "Condo active $300K+": 406,
-    "Condo pending": 195,
-    "Condo sold 45 days": 200,
-    "SF active under $400K": 404,
-    "SF active $400-600K": 432,
+    "Condo active under $200K": 449,
+    "Condo active $200-300K": 441,
+    "Condo active $300K+": 407,
+    "Condo pending": 187,
+    "Condo sold 45 days": 216,
+    "SF active under $400K": 410,
+    "SF active $400-600K": 434,
     "SF active $600K+": 386,
-    "SF pending": 225,
-    "SF sold 45 days": 273
+    "SF pending": 216,
+    "SF sold 45 days": 284
    }
   },
   {
@@ -194,31 +194,31 @@
    "url": "https://communities.theborggroup.com/cape-coral/",
    "soldDays": 30,
    "sf": {
-    "active": 2443,
-    "pending": 227,
-    "sold": 285,
-    "medianSold": 374190,
+    "active": 2452,
+    "pending": 208,
+    "sold": 310,
+    "medianSold": 375000,
     "medianList": 420000,
     "saleToList": 97.7
    },
    "condo": {
-    "active": 284,
-    "pending": 16,
+    "active": 289,
+    "pending": 15,
     "sold": 22,
     "medianSold": 213750,
     "medianList": 225000,
     "saleToList": 95.5
    },
    "reads": {
-    "SF active under $300K": 352,
-    "SF active $300-340K": 360,
-    "SF active $340-400K": 461,
-    "SF active $400-500K": 417,
-    "SF active $500-700K": 427,
+    "SF active under $300K": 354,
+    "SF active $300-340K": 362,
+    "SF active $340-400K": 459,
+    "SF active $400-500K": 424,
+    "SF active $500-700K": 429,
     "SF active $700K+": 460,
-    "Condo active, all prices": 284,
+    "Condo active, all prices": 289,
     "Pending SF + condo": 501,
-    "Sold last 30 days SF + condo": 305
+    "Sold last 30 days SF + condo": 329
    }
   }
  ],
