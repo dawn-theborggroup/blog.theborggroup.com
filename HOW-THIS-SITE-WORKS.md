@@ -49,6 +49,23 @@ phone_click, text_click, email_click, second_step_bar_view, second_step_bar_dism
 4. Open a pull request into main. Merging ("Squash and merge") publishes it.
 Do NOT edit index.html or category pages by hand: the deploy does it.
 
+## Homepage feed: /latest-posts.json (BALANCED, not just newest)
+
+`scripts/build-feed.mjs` writes `/latest-posts.json`, which theborggroup.com reads to
+show three posts under "What would you like to know about Southwest Florida?".
+
+It does **not** simply take the three newest posts. We publish in runs, and on Dec 2 2026
+the six most recent posts were all Seller Tips — so a buyer landing on the homepage saw
+three articles about why a condo will not sell and nothing for them. The build now picks
+the newest Seller Tips post, the newest Buyer Tips post, and the newest of everything else
+(Community Guides / Relocation / Market Updates), then sorts those three newest-first.
+
+If a group has no posts, the gap is filled with the newest post left over, so a site with
+only one kind of post still produces three. The JSON shape is unchanged.
+
+Change the mix in `pickBalanced()` in that script. Do not hand-edit `latest-posts.json`:
+the deploy overwrites it.
+
 ## Build command (netlify.toml): runs on every deploy
 node scripts/apply-footer.mjs && node scripts/build-listings.mjs && node scripts/seo-build.mjs
 - apply-footer.mjs   puts scripts/footer.html on every page
