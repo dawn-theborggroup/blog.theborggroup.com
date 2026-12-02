@@ -11,7 +11,7 @@
 # (also warn-only).
 [build]
   functions = "netlify/functions"
-  command = "node scripts/build-market-snapshot.mjs && node scripts/apply-favicon.mjs && node scripts/apply-footer.mjs && node scripts/build-listings.mjs && node scripts/build-feed.mjs && node scripts/seo-build.mjs && (node scripts/check-links.mjs || true) && (node scripts/indexnow.mjs || true)"
+  command = "node scripts/build-market-snapshot.mjs && node scripts/apply-favicon.mjs && node scripts/apply-post-cta.mjs && node scripts/apply-footer.mjs && node scripts/build-listings.mjs && node scripts/build-feed.mjs && node scripts/seo-build.mjs && (node scripts/check-links.mjs || true) && (node scripts/indexnow.mjs || true)"
   publish = "."
 
 # Serve the sitemap and robots file with the right content types.
