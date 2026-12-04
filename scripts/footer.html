@@ -150,7 +150,7 @@
     var isBuyer = eyebrow && /buyer/i.test(eyebrow.textContent || '');
     var copy = isBuyer
       ? { full: 'Want new listings <b>before they hit Zillow?</b> We’ll send homes that match your search.', short: 'New listings <b>before Zillow?</b>', cta: 'Start My Home Search →', href: BUY }
-      : { full: 'What is your home worth <b>in today’s market?</b> We’ll show you what’s selling near you.', short: 'What’s your <b>home worth?</b>', cta: 'Get My Home’s Value →', href: SELL };
+      : { full: 'See what homes near you <b>actually sold for.</b> Real closings, not an online estimate.', short: 'What sold <b>near you?</b>', cta: 'Show Me →', href: SELL };
 
     function build(){
       if(!document.body || document.getElementById('tbg-sbar')) return;
