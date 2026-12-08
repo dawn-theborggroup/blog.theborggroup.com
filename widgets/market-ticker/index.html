@@ -35,6 +35,25 @@
   .sep { color: var(--gold-dim); }
   .go { color: var(--gold); font-size: 13px; }
   .foot { text-align: center; font-size: 10px; color: var(--muted); margin: 8px 12px 0; letter-spacing: .04em; }
+  /* The call to action used to be a 10.5px uppercase link tucked inside the
+     header line, easy to miss entirely. The community reports it should lead
+     to were getting 20 views in two months. These are deliberately readable,
+     and each says what is behind it. The space comes from the disclaimer,
+     which was three lines of fine print nobody reads. */
+  .cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 12px 0; }
+  .cta a { flex: 0 1 260px; text-align: center; text-decoration: none; padding: 8px 14px;
+           border: 1px solid var(--gold-dim); background: rgba(255,255,255,.03); transition: border-color .2s, background .2s; }
+  .cta a:hover { border-color: var(--gold); background: rgba(255,255,255,.07); }
+  .cta .lbl { display: block; color: var(--cream); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+  .cta .cap { display: block; color: var(--muted); font-size: 11px; letter-spacing: .02em; margin-top: 2px; line-height: 1.3; }
+  /* Side by side on phones. Stacking them full-width read well but cost
+     106px of a homepage that is already crowded; this costs about 45. */
+  @media (max-width: 600px) {
+    .cta { gap: 6px; margin: 8px 10px 0; }
+    .cta a { flex: 1 1 0; min-width: 0; padding: 7px 8px; }
+    .cta .lbl { font-size: 11px; letter-spacing: .06em; }
+    .cta .cap { font-size: 10px; margin-top: 1px; }
+  }
   @media (max-width: 600px) { a.item { padding: 11px 18px; gap: 10px; } .seg { font-size: 12.5px; } }
   @media (prefers-reduced-motion: reduce) {
     .track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
@@ -44,11 +63,21 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="head"><i class="dot" aria-hidden="true"></i>Southwest Florida market today <span class="upd" id="upd"></span> <a class="full" target="_top" href="https://blog.theborggroup.com/resources/southwest-florida-housing-market/">Full market snapshot &rarr;</a></div>
+  <div class="head"><i class="dot" aria-hidden="true"></i>Southwest Florida market today <span class="upd" id="upd"></span></div>
   <div class="belt" role="region" aria-label="Southwest Florida market numbers by area">
     <div class="track" id="track"></div>
   </div>
-  <div class="foot">Southwest Florida MLS data, refreshed every morning. Median sold price and percent of list price cover sales in the last 45 days (30 in Cape Coral). Information only; not guaranteed.</div>
+  <div class="cta">
+    <a target="_top" href="https://blog.theborggroup.com/resources/southwest-florida-housing-market/">
+      <span class="lbl">Full market snapshot &rarr;</span>
+      <span class="cap">All seven areas at a glance</span>
+    </a>
+    <a target="_top" href="https://communities.theborggroup.com/market-reports/">
+      <span class="lbl">Community reports &rarr;</span>
+      <span class="cap">Your community&rsquo;s own numbers, daily</span>
+    </a>
+  </div>
+  <div class="foot">Southwest Florida MLS data, refreshed every morning. Information only; not guaranteed.</div>
 </div>
 <script>
 (function () {
