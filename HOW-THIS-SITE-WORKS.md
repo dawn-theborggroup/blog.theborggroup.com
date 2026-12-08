@@ -33,8 +33,10 @@ the step then leaves that post alone. Running it twice changes nothing the secon
 scripts/footer.html also carries the fixed bottom bar and the click tracking, so both are on
 every page the footer step touches. The bar slides up after 500px of scroll (or 12 seconds),
 can be dismissed for 30 days, and never shows on /buy-with-us/ or /sell-with-us/.
-It reads the post's category: Buyer Tips pages offer "Start My Home Search", everything else
-offers "Get My Home's Value".
+It reads the post's category: Buyer Tips pages offer "Start My Home Search"; everything else
+offers "See what homes near you actually sold for", which goes to the Southwest Florida Housing
+Market page (area and community numbers, Dec 8, 2026). On that market page itself the bar asks
+"What would your home sell for?" and goes to the home value page instead.
 Tracking sends GA4 events (property G-Q8YTWVXK2J, shared with theborggroup.com and
 communities.theborggroup.com) with a `placement` of second_step_bar, post_cta or page:
 home_value_click, home_search_click, tool_click, listing_alerts_click, contact_click,

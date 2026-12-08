@@ -122,6 +122,7 @@
   (function(){
     var SELL = 'https://communities.theborggroup.com/widgets/sell-with-us/';
     var BUY  = 'https://blog.theborggroup.com/buy-with-us/';
+    var MARKET = 'https://blog.theborggroup.com/resources/southwest-florida-housing-market/';
     function ev(name, params){ try{ if(window.gtag) gtag('event', name, params || {}); }catch(e){} }
 
     // Count the second step, wherever it happens on the site.
@@ -148,9 +149,15 @@
 
     var eyebrow = document.querySelector('.eyebrow');
     var isBuyer = eyebrow && /buyer/i.test(eyebrow.textContent || '');
+    // "What sold near you?" goes to the market page, where the area and community numbers are.
+    // On the market page itself the reader has just seen those numbers, so the bar asks the next
+    // question instead and goes to the home value page.
+    var onMarket = path.indexOf('/resources/southwest-florida-housing-market') === 0;
     var copy = isBuyer
       ? { full: 'Want new listings <b>before they hit Zillow?</b> We’ll send homes that match your search.', short: 'New listings <b>before Zillow?</b>', cta: 'Start My Home Search →', href: BUY }
-      : { full: 'See what homes near you <b>actually sold for.</b> Real closings, not an online estimate.', short: 'What sold <b>near you?</b>', cta: 'Show Me →', href: SELL };
+      : onMarket
+      ? { full: 'You’ve seen what homes are selling for. <b>What would your home sell for?</b>', short: 'What would <b>yours</b> sell for?', cta: 'Show Me →', href: SELL }
+      : { full: 'See what homes near you <b>actually sold for.</b> Real closings, not an online estimate.', short: 'What sold <b>near you?</b>', cta: 'Show Me →', href: MARKET };
 
     function build(){
       if(!document.body || document.getElementById('tbg-sbar')) return;
