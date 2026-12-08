@@ -167,6 +167,13 @@ Added Nov 4, 2026.
 - widgets/market-ticker/ is the scrolling ticker embedded with an iframe in the Community Guides section of the
   theborggroup.com homepage (BoldTrail). It reads /data/market-ticker.json.
 - To change a saved search: update the link in scripts/market/ticker_config.json.
+- Community market reports (added Dec 8, 2026): the same page has a "How is the market doing in my community?"
+  section with one table per area, listing every community report on communities.theborggroup.com. The list is
+  scripts/market/community_reports.json (area, name, slug, kind, report URL); add a line when a new report goes live.
+  The numbers are read at build time from https://borg-market-data.netlify.app/<slug>.json (refreshed by the
+  5:55am communities task). If a file can't be read, the row shows "Numbers coming soon" with the report link,
+  and the build carries on. Areas with reports get a "See <area> community market reports" button that jumps
+  to that table, so the www Market Reports button leads to everything from one link.
 
 ## IndexNow (Bing): automatic
 Added Nov 10, 2026. The last build step, scripts/indexnow.mjs, submits every sitemap URL with a
