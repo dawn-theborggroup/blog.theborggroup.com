@@ -115,13 +115,63 @@ const crumbs = {
 };
 const ld = (o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 1)}\n</script>`;
 
-// Per-area buttons. Estero has live community market reports; the other areas
-// link to their community guides until they get live reports of their own.
-const LIVE_REPORTS = { estero: "https://communities.theborggroup.com/market-reports/" };
+// Community market reports (communities.theborggroup.com). The list lives in
+// scripts/market/community_reports.json; add a line there when a new community report goes live.
+// Numbers are read at build time from borg-market-data.netlify.app (refreshed by the 5:55am task).
+// If that site can't be reached, the rows still show with links and "See report" in place of numbers,
+// so the build never fails because of it.
+const CR_FILE = "scripts/market/community_reports.json";
+const reports = existsSync(CR_FILE) ? JSON.parse(readFileSync(CR_FILE, "utf8")) : [];
+async function getJson(slug) {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(`https://borg-market-data.netlify.app/${slug}.json?b=${Date.now()}`, { signal: ctl.signal });
+    clearTimeout(t);
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+const crData = Object.fromEntries(await Promise.all(reports.map(async (c) => [c.slug, await getJson(c.slug)])));
+const kShort = (n) => (n == null ? "—" : n >= 1e6 ? "$" + (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1000) + "K");
+const crRows = (c) => {
+  const j = crData[c.slug];
+  const link = (label) => `<a href="${esc(c.url)}">${esc(label)}</a>`;
+  const blank = `<td colspan="5" style="text-align:left">Numbers coming soon. <a href="${esc(c.url)}">See the report</a></td>`;
+  const line = (label, s, period, medianCell, supplyCell) =>
+    `<tr><td>${link(label)}</td><td>${num(s.sold_n)}${period}</td><td>${medianCell}</td><td>${num(s.forsale_n)}</td><td>${num(s.pending_n)}</td><td>${supplyCell}</td></tr>`;
+  const std = (label, s) => line(label, s, "", s.sold_n ? money(s.sold_med) : "None sold", s.supply == null ? "—" : months(s.supply));
+  if (!j) return `<tr><td>${link(c.name)}</td>${blank}</tr>`;
+  if (c.kind === "std" && j.stats) return std(c.name, j.stats);
+  if (c.kind === "small" && j.stats) return line(c.name, j.stats, "", "—", j.stats.supply == null ? "—" : months(j.stats.supply));
+  if (c.kind === "seg" && j.segments)
+    return Object.entries(c.segs).filter(([k]) => j.segments[k]).map(([k, lbl]) => std(`${c.name} (${lbl})`, j.segments[k])).join("");
+  if (c.kind === "street" && j.segments)
+    return Object.entries(c.segs).filter(([k]) => j.segments[k]).map(([k, lbl]) => {
+      const s = j.segments[k];
+      const range = !s.sold_n ? "None sold" : s.sold_min === s.sold_max ? kShort(s.sold_min) : `${kShort(s.sold_min)} – ${kShort(s.sold_max)}`;
+      return line(`${c.name} (${lbl})`, s, ` <span class="mk-note">(${j.window_days || 120} days)</span>`, range, "—");
+    }).join("");
+  return `<tr><td>${link(c.name)}</td>${blank}</tr>`;
+};
+const crAreas = areas.filter((a) => reports.some((c) => c.area === a.id));
+const crSection = !reports.length ? "" : `
+  <h2 id="community-reports">How is the market doing in my community?</h2>
+  <p>City-wide numbers are a starting point, but buyers and sellers usually want to know about one neighborhood. These community reports cover homes sold in the last 12 months and homes listed today, with a full report for each community. We add new communities regularly, so if yours isn't here yet, <a href="https://communities.theborggroup.com/widgets/sell-with-us/?mode=fresh">ask us for its numbers</a>.</p>
+  <p class="area-btns" style="display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 8px">${crAreas.map((a) => `<a class="btn btn--ghost" href="#reports-${a.id}">${esc(a.name)}</a>`).join("")}</p>
+${crAreas.map((a) => `
+  <h3 id="reports-${a.id}">${esc(a.name)} community market reports</h3>
+  <div class="mk-wrap"><table class="mk">
+    <thead><tr><th>Community</th><th>Sold, 12 months</th><th>Median sold</th><th>For sale</th><th>Pending</th><th>Months of supply</th></tr></thead>
+    <tbody>${reports.filter((c) => c.area === a.id).map(crRows).join("")}</tbody>
+  </table></div>`).join("")}
+  <p class="hint">Community numbers come from Southwest Florida MLS and are refreshed every morning when something changes. Coconut Shores covers the last 120 days. Corkscrew Estates is a small community, so we show counts rather than a median price.</p>`;
+
+// Per-area buttons: areas with community reports jump to them on this page; every area also
+// links to its community guides.
 const areaButtons = (area) => {
   const btns = [];
-  if (LIVE_REPORTS[area.id])
-    btns.push(`<a class="btn" href="${LIVE_REPORTS[area.id]}">See ${esc(area.name)}'s live community market reports</a>`);
+  const n = reports.filter((c) => c.area === area.id).length;
+  if (n) btns.push(`<a class="btn" href="#reports-${area.id}">See ${esc(area.name)} community market reports</a>`);
   if (area.url.includes("communities.theborggroup.com"))
     btns.push(`<a class="btn btn--ghost" href="${esc(area.url)}">Explore ${esc(area.name)} communities</a>`);
   return btns.length ? `\n  <p class="area-btns" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px">${btns.join("")}</p>` : "";
@@ -134,6 +184,13 @@ const sections = qs
   <p>${esc(x.a)}</p>${areaButtons(x.area)}`
   )
   .join("");
+
+const crList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Southwest Florida community market reports",
+  itemListElement: reports.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: `${c.name} market report`, url: c.url })),
+};
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -171,6 +228,7 @@ ${ld(page)}
 ${ld(dataset)}
 ${ld(crumbs)}
 ${ld(faq)}
+${reports.length ? ld(crList) : ""}
 <style>
   .mk-wrap { overflow-x: auto; margin: var(--space-2) 0 var(--space-3); }
   table.mk { width: 100%; border-collapse: collapse; font-size: .92rem; }
@@ -182,6 +240,8 @@ ${ld(faq)}
   .updated { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--silver-dark); }
   .updated i { width: 8px; height: 8px; border-radius: 50%; background: #5fae7b; display: inline-block; }
   .post-body h3 { margin-top: var(--space-3); }
+  .mk-note { font-size: .78em; color: var(--silver-dark); }
+  #community-reports, [id^="reports-"] { scroll-margin-top: 90px; }
 </style>
 </head>
 <body>
@@ -225,6 +285,7 @@ ${ld(faq)}
   ${table("condo", "Condos")}
   <p class="hint">Median sold price and percent of list price cover closings in the last 45 days (30 days in Cape Coral). Months of supply compares homes for sale with the recent pace of sales.</p>
 ${sections}
+${crSection}
 
   <h2>What do these numbers mean for buyers and sellers?</h2>
   <p>Area-wide numbers set the stage, but they don't price a home. Two neighborhoods a mile apart can move at very different speeds, and the gap between list price and sold price changes from one community and price range to the next. If you're thinking about selling, the number that matters is what homes like yours, in your community, have actually closed for. If you're buying, it's knowing where there's room to negotiate and where good homes still go fast. Since 2005, Mark and Dawn have helped Southwest Florida buyers and sellers read the market street by street.</p>

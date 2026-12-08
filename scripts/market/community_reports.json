@@ -1,0 +1,11 @@
+[
+ {"area":"bonita-springs","name":"Hawthorne","slug":"hawthorne","kind":"seg","url":"https://communities.theborggroup.com/bonita-springs/hawthorne/market-report/","segs":{"sf":"single-family homes","mf":"coach homes"}},
+ {"area":"estero","name":"Verdana Village","slug":"verdana-village","kind":"std","url":"https://communities.theborggroup.com/estero/verdana-village/market-report/"},
+ {"area":"estero","name":"The Place at Corkscrew","slug":"the-place-at-corkscrew","kind":"std","url":"https://communities.theborggroup.com/estero/the-place-at-corkscrew/market-report/"},
+ {"area":"estero","name":"Corkscrew Shores","slug":"corkscrew-shores","kind":"std","url":"https://communities.theborggroup.com/estero/corkscrew-shores/market-report/"},
+ {"area":"estero","name":"Bella Terra","slug":"bella-terra","kind":"seg","url":"https://communities.theborggroup.com/estero/bella-terra/market-report/","segs":{"sf":"single-family homes","mf":"condos, townhomes & villas"}},
+ {"area":"estero","name":"Corkscrew Estates","slug":"corkscrew-estates","kind":"small","url":"https://communities.theborggroup.com/estero/corkscrew-estates/market-report/"},
+ {"area":"estero","name":"Preserve at Corkscrew","slug":"preserve-at-corkscrew","kind":"std","url":"https://communities.theborggroup.com/estero/preserve-at-corkscrew/market-report/"},
+ {"area":"estero","name":"Rivercreek in Estero","slug":"rivercreek-in-estero","kind":"std","url":"https://communities.theborggroup.com/estero/rivercreek-in-estero/market-report/"},
+ {"area":"estero","name":"Coconut Shores","slug":"coconut-shores","kind":"street","url":"https://communities.theborggroup.com/estero/coconut-shores/market-report/","segs":{"villa":"attached villas","condo":"condos"}}
+]
